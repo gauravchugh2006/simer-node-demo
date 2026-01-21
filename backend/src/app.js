@@ -7,6 +7,7 @@ import orderRoutes from './routes/orderRoutes.js';
 import requestLogger from './middleware/requestLogger.js';
 import swaggerSpec from './utils/swagger.js';
 import { logError } from './utils/logger.js';
+import { metricsHandler, metricsMiddleware, recordClientMetric } from './utils/metrics.js';
 
 // IMPORTANT: load env BEFORE reading process.env
 dotenv.config();
@@ -59,11 +60,20 @@ const app = express();
 app.use(cors(corsOptions));
 app.use(express.json());
 app.use(requestLogger);
+app.use(metricsMiddleware);
 
 app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.get('/', (req, res) => {
   res.json({ message: 'Cafe Coffee Day API is running.' });
+});
+
+app.get('/metrics', metricsHandler);
+
+app.post('/api/metrics/client', (req, res) => {
+  const { app, name, rating, value } = req.body || {};
+  recordClientMetric({ app, name, rating, value });
+  res.status(202).json({ status: 'accepted' });
 });
 
 app.use('/api/auth', authRoutes);

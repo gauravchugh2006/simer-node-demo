@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from './components/navbar/navbar.component';
+import { MetricsService } from './services/metrics.service';
 
 @Component({
   selector: 'app-root',
@@ -22,4 +23,8 @@ import { NavbarComponent } from './components/navbar/navbar.component';
 })
 export class AppComponent {
   readonly currentYear = new Date().getFullYear();
+
+  constructor(private readonly metricsService: MetricsService) {
+    this.metricsService.init();
+  }
 }
