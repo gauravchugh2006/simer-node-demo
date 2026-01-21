@@ -115,6 +115,29 @@ The schema is created automatically when the MySQL container starts for the firs
 - **Coverage preview:** Set `COVERAGE_PREVIEW=1` when running `npm test` in `frontend` or `frontend-angular` to automatically open the generated HTML coverage report in headless Chrome.
 - **Backend:** Add Jest/Supertest suites around Express controllers and services; keep fixtures aligned with the OpenAPI/Swagger contract.
 
+## Observability with Prometheus (local + AWS automation)
+
+The stack now includes Prometheus, Grafana, and exporters for local monitoring, plus client-side Web Vitals reporting from the React and Angular frontends.
+
+### Local setup (Docker Desktop first)
+
+1. Start the entire stack:
+   ```bash
+   docker compose up --build
+   ```
+2. Open the UIs:
+   - Prometheus: `http://localhost:9090`
+   - Grafana: `http://localhost:3000` (admin/admin)
+   - API metrics: `http://localhost:4000/metrics`
+3. Optional: run the custom exporters in `backend/scripts/` and `scripts/exporters/`, then add them to `prometheus/targets/extra-targets.yml` for scraping.
+   See [`docs/metrics-exporters.md`](docs/metrics-exporters.md) for details.
+
+### AWS automation (EC2, ECS, Lambda)
+
+Follow the end-to-end AWS automation guide for scalable scraping, service discovery, and Lambda integration:
+
+- [`docs/prometheus-aws-automation.md`](docs/prometheus-aws-automation.md)
+
 
 ## Troubleshooting
 

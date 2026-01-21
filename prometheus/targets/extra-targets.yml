@@ -1,0 +1,6 @@
+- labels:
+    env: local
+    team: platform
+  targets:
+    - 'host.docker.internal:9125'
+    - 'host.docker.internal:9200'

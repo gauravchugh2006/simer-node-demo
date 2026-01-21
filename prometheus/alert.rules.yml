@@ -1,0 +1,23 @@
+groups:
+  - name: ccd-api.rules
+    rules:
+      - alert: ApiHighErrorRate
+        expr: sum(rate(ccd_http_request_duration_seconds_count{status_code=~"5.."}[5m]))
+          /
+          sum(rate(ccd_http_request_duration_seconds_count[5m]))
+          > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CCD API 5xx error rate is above 5%"
+          description: "Investigate API errors. Current value: {{ $value }}"
+
+      - alert: ApiLatencyHigh
+        expr: histogram_quantile(0.95, sum(rate(ccd_http_request_duration_seconds_bucket[5m])) by (le)) > 2
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CCD API p95 latency > 2s"
+          description: "Review API performance. Current value: {{ $value }}"
