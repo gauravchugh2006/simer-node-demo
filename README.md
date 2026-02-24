@@ -102,6 +102,54 @@ Authentication is handled via a Bearer token (`Authorization: Bearer <token>`).
 - Customer dashboard for order placement and status tracking.
 - Admin dashboard for updating order progress through predefined states.
 
+
+## Storybook design system (React frontend)
+
+The React app now includes a comprehensive Storybook workspace for customer-facing experiences so teams can develop and validate UI behaviour in isolation.
+
+### What is covered
+
+- **Customer navigation flows:** `Navbar` stories for logged-out and authenticated users with cart count + profile states.
+- **Personalisation controls:** `ThemeSwitcher` story covering live palette switching interactions.
+- **Commerce interactions:** `Home` stories validating featured product CTAs (`Add to cart` and cart feedback).
+- **Catalogue and profile views:** `Menu` and `Account` stories for customer browsing and self-service profile editing journeys.
+- **Interaction testing in stories:** `play` functions are included to simulate clicks/typing and assert expected UI outcomes.
+
+### Storybook architecture
+
+- Storybook is configured with **Vite** via `@storybook/react-vite` in `frontend/.storybook/main.js`.
+- Global decorators in `frontend/.storybook/preview.jsx` provide:
+  - `MemoryRouter` route context for page-level stories.
+  - `ThemeProvider`, `AuthProvider`, and `CartProvider` wrappers to mirror runtime behaviour.
+  - Per-story `session` parameters to seed `localStorage` (`ccd-auth`, `ccd-cart`) for realistic customer states.
+  - Optional API method stubs for stories that need deterministic request behaviour.
+
+### Run Storybook locally
+
+```bash
+cd frontend
+npm install
+npm run storybook
+```
+
+Open `http://localhost:6006` to browse components and page stories.
+
+### Build static Storybook docs
+
+```bash
+cd frontend
+npm run build-storybook
+```
+
+Static output is generated in `frontend/storybook-static` and can be hosted on S3, Netlify, or any static web server.
+
+### Story authoring conventions
+
+- Use the **Customer Experience/** story grouping for customer-facing UI.
+- Prefer `tags: ['autodocs']` so docs pages are generated automatically.
+- Add `play` functions for key journeys (cart actions, theme toggles, profile edits).
+- Use `parameters.session` to model logged-in/logged-out cart/auth scenarios without changing app source code.
+
 ## Database schema summary
 
 - `users`: stores customer and admin accounts with hashed passwords and roles.
