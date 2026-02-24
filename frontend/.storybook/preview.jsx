@@ -15,6 +15,7 @@ const withProviders = (Story, context) => {
       const cartSnapshot = localStorage.getItem('ccd-cart');
       const originalGet = api.get;
       const originalPost = api.post;
+      const originalPatch = api.patch;
 
       if (session?.auth) {
         localStorage.setItem('ccd-auth', JSON.stringify(session.auth));
@@ -34,10 +35,14 @@ const withProviders = (Story, context) => {
       if (session?.api?.post) {
         api.post = session.api.post;
       }
+      if (session?.api?.patch) {
+        api.patch = session.api.patch;
+      }
 
       return () => {
         api.get = originalGet;
         api.post = originalPost;
+        api.patch = originalPatch;
         authSnapshot ? localStorage.setItem('ccd-auth', authSnapshot) : localStorage.removeItem('ccd-auth');
         cartSnapshot ? localStorage.setItem('ccd-cart', cartSnapshot) : localStorage.removeItem('ccd-cart');
       };

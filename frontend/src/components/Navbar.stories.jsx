@@ -19,7 +19,14 @@ const loggedInSession = {
 export default {
   title: 'Customer Experience/Navbar',
   component: Navbar,
-  tags: ['autodocs']
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component: 'Primary navigation header that adapts to authentication/cart state. This component does not accept props.'
+      }
+    }
+  }
 };
 
 export const LoggedOut = {};

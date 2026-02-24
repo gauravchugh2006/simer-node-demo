@@ -6,7 +6,12 @@ export default {
   component: ThemeSwitcher,
   tags: ['autodocs'],
   parameters: {
-    layout: 'centered'
+    layout: 'centered',
+    docs: {
+      description: {
+        component: 'Theme selector popover for switching visual presets. This component does not accept props.'
+      }
+    }
   }
 };
 
